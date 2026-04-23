@@ -1,0 +1,13 @@
+diff --git a/node_modules/react-native-animate-number/index.js b/node_modules/react-native-animate-number/index.js
+index ee69251..7e04086 100644
+--- a/node_modules/react-native-animate-number/index.js
++++ b/node_modules/react-native-animate-number/index.js
+@@ -92,7 +92,7 @@ export default class AnimateNumber extends Component {
+     this.startAnimate()
+   }
+ 
+-  componentWillUpdate(nextProps, nextState) {
++  UNSAFE_componentWillUpdate(nextProps, nextState) {
+ 
+     // check if start an animation
+     if(this.props.value !== nextProps.value) {

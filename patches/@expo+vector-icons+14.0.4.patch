@@ -1,0 +1,38 @@
+diff --git a/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/glyphmaps/Ionicons.json b/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/glyphmaps/Ionicons.json
+index 9faca24..66cdf7f 100644
+--- a/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/glyphmaps/Ionicons.json
++++ b/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/glyphmaps/Ionicons.json
+@@ -39,6 +39,7 @@
+   "archive-outline": 59942,
+   "archive-sharp": 59943,
+   "arrow-back": 59944,
++  "ios-arrow-back": 59944,
+   "arrow-back-circle": 59945,
+   "arrow-back-circle-outline": 59946,
+   "arrow-back-circle-sharp": 59947,
+@@ -51,6 +52,7 @@
+   "arrow-down-outline": 59954,
+   "arrow-down-sharp": 59955,
+   "arrow-forward": 59956,
++  "ios-arrow-forward": 59956,
+   "arrow-forward-circle": 59957,
+   "arrow-forward-circle-outline": 59958,
+   "arrow-forward-circle-sharp": 59959,
+@@ -330,7 +332,9 @@
+   "clipboard-outline": 60233,
+   "clipboard-sharp": 60234,
+   "close": 60235,
++  "ios-close": 60235,
+   "close-circle": 60236,
++  "ios-close-circle": 60236,
+   "close-circle-outline": 60237,
+   "close-circle-sharp": 60238,
+   "close-outline": 60239,
+@@ -1057,6 +1061,7 @@
+   "reload-sharp": 60960,
+   "remove": 60961,
+   "remove-circle": 60962,
++  "ios-remove-circle": 60962,
+   "remove-circle-outline": 60963,
+   "remove-circle-sharp": 60964,
+   "remove-outline": 60965,

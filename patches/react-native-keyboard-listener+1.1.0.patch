@@ -1,0 +1,13 @@
+diff --git a/node_modules/react-native-keyboard-listener/index.js b/node_modules/react-native-keyboard-listener/index.js
+index e2c69e9..460637d 100644
+--- a/node_modules/react-native-keyboard-listener/index.js
++++ b/node_modules/react-native-keyboard-listener/index.js
+@@ -15,7 +15,7 @@ class KeyboardListener extends Component {
+ 		...{ [`on${event}`]: PropTypes.func },
+ 	}), {})
+ 
+-	componentWillMount() {
++	UNSAFE_componentWillMount() {
+ 		events.forEach(event => {
+ 			const keyProp = `on${event}`;
+ 			if (this.props[keyProp]) {

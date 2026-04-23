@@ -1,0 +1,4226 @@
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/index.js b/node_modules/react-native-material-dropdown/src/components/dropdown/index.js
+index b1e65a1..806863f 100644
+--- a/node_modules/react-native-material-dropdown/src/components/dropdown/index.js
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/index.js
+@@ -13,7 +13,7 @@ import {
+   I18nManager,
+ } from 'react-native';
+ import Ripple from 'react-native-material-ripple';
+-import { TextField } from 'react-native-material-textfield';
++import { TextField } from './react-native-material-textfield';
+ 
+ import DropdownItem from '../item';
+ import styles from './styles';
+@@ -133,8 +133,6 @@ export default class Dropdown extends PureComponent {
+     disabledItemColor: PropTypes.string,
+     baseColor: PropTypes.string,
+ 
+-    itemTextStyle: Text.propTypes.style,
+-
+     itemCount: PropTypes.number,
+     itemPadding: PropTypes.number,
+ 
+@@ -146,10 +144,6 @@ export default class Dropdown extends PureComponent {
+     renderBase: PropTypes.func,
+     renderAccessory: PropTypes.func,
+ 
+-    containerStyle: (ViewPropTypes || View.propTypes).style,
+-    overlayStyle: (ViewPropTypes || View.propTypes).style,
+-    pickerStyle: (ViewPropTypes || View.propTypes).style,
+-
+     supportedOrientations: PropTypes.arrayOf(PropTypes.string),
+ 
+     useNativeDriver: PropTypes.bool,
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/.babelrc b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/.babelrc
+new file mode 100644
+index 0000000..a9ce136
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/.babelrc
+@@ -0,0 +1,3 @@
++{
++  "presets": ["react-native"]
++}
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/.codeclimate.yml b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/.codeclimate.yml
+new file mode 100644
+index 0000000..05e05ce
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/.codeclimate.yml
+@@ -0,0 +1,18 @@
++version: "2"
++checks:
++  file-lines:
++    config:
++      threshold: 1000
++  method-count:
++    config:
++      threshold: 50
++  method-lines:
++    config:
++      threshold: 250
++plugins:
++  eslint:
++    enabled: true
++    channel: "eslint-4"
++exclude_patterns:
++  - "example/"
++  - "**/test.js"
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/.eslintrc b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/.eslintrc
+new file mode 100644
+index 0000000..c536006
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/.eslintrc
+@@ -0,0 +1,24 @@
++{
++  'parser': 'babel-eslint',
++
++  'plugins': [
++    'react',
++  ],
++
++  'extends': [
++    'eslint:recommended',
++    'plugin:react/recommended',
++  ],
++
++  'rules': {
++    'no-unused-vars': ['error', {
++      'vars': 'all',
++      'args': 'none',
++      'ignoreRestSiblings': true,
++    }],
++
++    'comma-dangle': ['error', 'always-multiline'],
++  },
++}
++
++/* vim: set ft=javascript : */
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/.npmignore b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/.npmignore
+new file mode 100644
+index 0000000..44ce653
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/.npmignore
+@@ -0,0 +1,2 @@
++example
++coverage
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/.travis.yml b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/.travis.yml
+new file mode 100644
+index 0000000..7a56d2a
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/.travis.yml
+@@ -0,0 +1,3 @@
++language: node_js
++node_js:
++  - "stable"
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/index.js b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/index.js
+new file mode 100644
+index 0000000..bb8fd6e
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/index.js
+@@ -0,0 +1,3 @@
++import TextField from './src/components/field';
++
++export { TextField };
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/license.txt b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/license.txt
+new file mode 100644
+index 0000000..60ddbad
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/license.txt
+@@ -0,0 +1,28 @@
++BSD License
++
++Copyright 2017 Alexander Nazarov
++
++Redistribution and use in source and binary forms, with or without modification,
++are permitted provided that the following conditions are met:
++
++ * Redistributions of source code must retain the above copyright notice, this
++   list of conditions and the following disclaimer.
++
++ * Redistributions in binary form must reproduce the above copyright notice,
++   this list of conditions and the following disclaimer in the documentation
++   and/or other materials provided with the distribution.
++
++ * Neither the name of the copyright holder nor the names of its contributors
++   may be used to endorse or promote products derived from this software
++   without specific prior written permission.
++
++THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
++ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
++WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
++DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
++ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
++(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
++LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
++ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
++SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/node_modules/.DS_Store b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/node_modules/.DS_Store
+new file mode 100644
+index 0000000..e69de29
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/package.json b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/package.json
+new file mode 100644
+index 0000000..cc741a8
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/package.json
+@@ -0,0 +1,61 @@
++{
++  "name": "react-native-material-textfield",
++  "version": "0.12.0",
++  "license": "BSD-3-Clause",
++  "author": "Alexander Nazarov <n4kz@n4kz.com>",
++
++  "description": "Material textfield",
++  "keywords": [
++    "react",
++    "react-component",
++    "react-native",
++    "ios",
++    "android",
++    "material",
++    "input",
++    "textinput",
++    "field",
++    "textfield",
++    "floating",
++    "label"
++  ],
++
++  "main": "index.js",
++
++  "repository": {
++    "type": "git",
++    "url": "git://github.com/n4kz/react-native-material-textfield.git"
++  },
++
++  "dependencies": {
++    "prop-types": "^15.5.9"
++  },
++
++  "peerDependencies": {
++    "react": "*",
++    "react-native": "*"
++  },
++
++  "devDependencies": {
++    "babel-eslint": "^8.0.0",
++    "babel-jest": "^22.0.0",
++    "babel-preset-react-native": "4.0.0",
++    "eslint": "^4.6.0",
++    "eslint-plugin-react": "^7.0.0",
++    "jest": "^22.0.0",
++    "react": "16.2.0",
++    "react-native": "0.52.0",
++    "react-test-renderer": "16.2.0"
++  },
++
++  "scripts": {
++    "test": "npm run lint && npm run jest -- --silent",
++    "lint": "eslint src example/app.js",
++    "jest": "jest"
++  },
++
++  "jest": {
++    "preset": "react-native",
++    "modulePathIgnorePatterns": ["<rootDir>/example"]
++  }
++}
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/readme.md b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/readme.md
+new file mode 100644
+index 0000000..55d215e
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/readme.md
+@@ -0,0 +1,134 @@
++[npm-badge]: https://img.shields.io/npm/v/react-native-material-textfield.svg?colorB=ff6d00
++[npm-url]: https://npmjs.com/package/react-native-material-textfield
++[license-badge]: https://img.shields.io/npm/l/react-native-material-textfield.svg?colorB=448aff
++[license-url]: https://raw.githubusercontent.com/n4kz/react-native-material-textfield/master/license.txt
++[travis-badge]: https://api.travis-ci.org/n4kz/react-native-material-textfield.svg?branch=master
++[travis-url]: https://travis-ci.org/n4kz/react-native-material-textfield?branch=master
++[codeclimate-badge]: https://img.shields.io/codeclimate/maintainability/n4kz/react-native-material-textfield.svg
++[codeclimate-url]: https://codeclimate.com/github/n4kz/react-native-material-textfield
++[example-url]: https://cloud.githubusercontent.com/assets/2055622/24325711/eaa4ff08-11af-11e7-8550-2504c1580979.gif
++[rn-textinput]: https://facebook.github.io/react-native/docs/textinput.html#props
++[md-textfield]: https://material.io/guidelines/components/text-fields.html
++
++# react-native-material-textfield
++
++[![npm][npm-badge]][npm-url]
++[![license][license-badge]][license-url]
++[![travis][travis-badge]][travis-url]
++[![codeclimate][codeclimate-badge]][codeclimate-url]
++
++Material texfield with consistent behaviour on iOS and Android
++
++![example][example-url]
++
++## Features
++
++* Material design [guidelines][md-textfield] compliance
++* Consistent look and feel on iOS and Android
++* Animated state transitions (normal, focused and errored)
++* Customizable font size, colors and animation duration
++* Disabled state (with dotted underline)
++* Multiline text input
++* Character counter
++* Prefix and suffix
++* Accessory view
++* Helper text
++* RTL support
++* Pure javascript implementation
++
++## Installation
++
++```bash
++npm install --save react-native-material-textfield
++```
++
++## Usage
++
++```javascript
++import React, { Component } from 'react';
++import { TextField } from 'react-native-material-textfield';
++
++class Example extends Component {
++  state = {
++    phone: '',
++  };
++
++  render() {
++    let { phone } = this.state;
++
++    return (
++      <TextField
++        label='Phone number'
++        value={phone}
++        onChangeText={ (phone) => this.setState({ phone }) }
++      />
++    );
++  }
++}
++```
++
++## Properties
++
++ name                  | description                                 | type     | default
++:--------------------- |:------------------------------------------- | --------:|:------------------
++ textColor             | Text input color                            |   String | rgba(0, 0, 0, .87)
++ fontSize              | Text input font size                        |   Number | 16
++ titleFontSize         | Text field title and error fontSize         |   Number | 12
++ labelFontSize         | Text field label font size                  |   Number | 12
++ labelHeight           | Text field label base height                |   Number | 32
++ labelPadding          | Text field label base padding               |   Number | 4
++ inputContainerPadding | Text field input container base padding     |   Number | 8
++ lineWidth             | Text field underline width                  |   Number | 0.5
++ activeLineWidth       | Text field active underline width           |   Number | 2
++ disabledLineWidth     | Text field disabled underline width         |   Number | 1
++ tintColor             | Text field accent color                     |   String | rgb(0, 145, 234)
++ baseColor             | Text field base color                       |   String | rgba(0, 0, 0, .38)
++ label                 | Text field label text                       |   String | -
++ title                 | Text field helper text                      |   String | -
++ prefix                | Text field prefix text                      |   String | -
++ suffix                | Text field suffix text                      |   String | -
++ error                 | Text field error text                       |   String | -
++ errorColor            | Text field color for errored state          |   String | rgb(213, 0, 0)
++ disabledLineType      | Text field line type in disabled state      |   String | dotted
++ animationDuration     | Text field animation duration in ms         |   Number | 225
++ characterRestriction  | Text field soft limit for character counter |   Number | -
++ disabled              | Text field availability                     |  Boolean | false
++ editable              | Text field text can be edited               |  Boolean | true
++ multiline             | Text filed multiline input                  |  Boolean | false
++ inputContainerStyle   | Style for input container view              |   Object | -
++ containerStyle        | Style for container view                    |   Object | -
++ labelTextStyle        | Style for label inner Text component        |   Object | -
++ titleTextStyle        | Style for title inner Text component        |   Object | -
++ affixTextStyle        | Style for affix inner Text component        |   Object | -
++ renderAccessory       | Render input accessory view                 | Function | -
++ onChangeText          | Change text callback                        | Function | -
++ onFocus               | Focus callback                              | Function | -
++ onBlur                | Blur callback                               | Function | -
++
++Other [TextInput][rn-textinput] properties will also work
++
++## Methods
++
++ name           | description                   | returns
++:-------------- |:----------------------------- | -------:
++ focus()        | Acquire focus                 |       -
++ blur()         | Release focus                 |       -
++ clear()        | Clear text field              |       -
++ value()        | Get current value             |  String
++ isFocused()    | Get current focus state       | Boolean
++ isRestricted() | Get current restriction state | Boolean
++
++## Example
++
++```bash
++git clone https://github.com/n4kz/react-native-material-textfield
++cd react-native-material-textfield/example
++npm install
++npm run ios # or npm run android
++```
++
++## Copyright and License
++
++BSD License
++
++Copyright 2017 Alexander Nazarov. All rights reserved.
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/affix/__snapshots__/test.js.snap b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/affix/__snapshots__/test.js.snap
+new file mode 100644
+index 0000000..8ae9113
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/affix/__snapshots__/test.js.snap
+@@ -0,0 +1,65 @@
++// Jest Snapshot v1, https://goo.gl/fbAQLP
++
++exports[`renders prefix 1`] = `
++<View
++  collapsable={undefined}
++  style={
++    Object {
++      "alignSelf": "flex-start",
++      "height": 24,
++      "justifyContent": "center",
++      "opacity": 0,
++      "paddingRight": 8,
++      "top": 2,
++    }
++  }
++>
++  <Text
++    accessible={true}
++    allowFontScaling={true}
++    collapsable={undefined}
++    ellipsizeMode="tail"
++    style={
++      Object {
++        "color": "blue",
++        "fontSize": 16,
++        "textAlign": "left",
++      }
++    }
++  >
++    a
++  </Text>
++</View>
++`;
++
++exports[`renders suffix 1`] = `
++<View
++  collapsable={undefined}
++  style={
++    Object {
++      "alignSelf": "flex-start",
++      "height": 24,
++      "justifyContent": "center",
++      "opacity": 0,
++      "paddingLeft": 8,
++      "top": 2,
++    }
++  }
++>
++  <Text
++    accessible={true}
++    allowFontScaling={true}
++    collapsable={undefined}
++    ellipsizeMode="tail"
++    style={
++      Object {
++        "color": "blue",
++        "fontSize": 16,
++        "textAlign": "right",
++      }
++    }
++  >
++    z
++  </Text>
++</View>
++`;
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/affix/index.js b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/affix/index.js
+new file mode 100644
+index 0000000..84bbaac
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/affix/index.js
+@@ -0,0 +1,89 @@
++import PropTypes from 'prop-types';
++import React, { PureComponent } from 'react';
++import { Animated } from 'react-native';
++
++import styles from './styles';
++
++export default class Affix extends PureComponent {
++  static defaultProps = {
++    numberOfLines: 1,
++
++    active: false,
++    focused: false,
++  };
++
++  static propTypes = {
++    numberOfLines: PropTypes.number,
++
++    active: PropTypes.bool,
++    focused: PropTypes.bool,
++
++    type: PropTypes.oneOf(['prefix', 'suffix']).isRequired,
++
++    fontSize: PropTypes.number.isRequired,
++    baseColor: PropTypes.string.isRequired,
++    animationDuration: PropTypes.number.isRequired,
++
++    children: PropTypes.oneOfType([
++      PropTypes.arrayOf(PropTypes.node),
++      PropTypes.node,
++    ]),
++  };
++
++  constructor(props) {
++    super(props);
++
++    let { active, focused } = this.props;
++
++    this.state = {
++      opacity: new Animated.Value((active || focused)? 1 : 0),
++    };
++  }
++
++  componentWillReceiveProps(props) {
++    let { opacity } = this.state;
++    let { active, focused, animationDuration } = this.props;
++
++    if ((focused ^ props.focused) || (active ^ props.active)) {
++      Animated
++        .timing(opacity, {
++          toValue: (props.active || props.focused)? 1 : 0,
++          duration: animationDuration,
++        })
++        .start();
++    }
++  }
++
++  render() {
++    let { opacity } = this.state;
++    let { style, children, type, fontSize, baseColor: color } = this.props;
++
++    let containerStyle = {
++      height: fontSize * 1.5,
++      opacity,
++    };
++
++    let textStyle = {
++      color,
++      fontSize,
++    };
++
++    switch (type) {
++      case 'prefix':
++        containerStyle.paddingRight = 8;
++        textStyle.textAlign = 'left';
++        break;
++
++      case 'suffix':
++        containerStyle.paddingLeft = 8;
++        textStyle.textAlign = 'right';
++        break;
++    }
++
++    return (
++      <Animated.View style={[styles.container, containerStyle]}>
++        <Animated.Text style={[style, textStyle]}>{children}</Animated.Text>
++      </Animated.View>
++    );
++  }
++}
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/affix/styles.js b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/affix/styles.js
+new file mode 100644
+index 0000000..ca4e1fc
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/affix/styles.js
+@@ -0,0 +1,9 @@
++import { StyleSheet } from 'react-native';
++
++export default StyleSheet.create({
++  container: {
++    top: 2,
++    alignSelf: 'flex-start',
++    justifyContent: 'center',
++  },
++});
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/affix/test.js b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/affix/test.js
+new file mode 100644
+index 0000000..6bfa443
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/affix/test.js
+@@ -0,0 +1,34 @@
++import 'react-native';
++import React from 'react';
++import renderer from 'react-test-renderer';
++
++import Affix from '.';
++
++/* eslint-env jest */
++
++const props = {
++  fontSize: 16,
++  baseColor: 'blue',
++  animationDuration: 225,
++};
++
++const prefix = 'a';
++const suffix = 'z';
++
++it('renders prefix', () => {
++  let affix = renderer
++    .create(<Affix type='prefix' {...props}>{prefix}</Affix>)
++    .toJSON();
++
++  expect(affix)
++    .toMatchSnapshot();
++});
++
++it('renders suffix', () => {
++  let affix = renderer
++    .create(<Affix type='suffix' {...props}>{suffix}</Affix>)
++    .toJSON();
++
++  expect(affix)
++    .toMatchSnapshot();
++});
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/counter/__snapshots__/test.js.snap b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/counter/__snapshots__/test.js.snap
+new file mode 100644
+index 0000000..815c25c
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/counter/__snapshots__/test.js.snap
+@@ -0,0 +1,69 @@
++// Jest Snapshot v1, https://goo.gl/fbAQLP
++
++exports[`renders when limit is exceeded 1`] = `
++<View
++  style={
++    Object {
++      "paddingLeft": 4,
++      "paddingVertical": 4,
++    }
++  }
++>
++  <Text
++    accessible={true}
++    allowFontScaling={true}
++    ellipsizeMode="tail"
++    style={
++      Array [
++        Object {
++          "backgroundColor": "transparent",
++          "textAlign": "right",
++        },
++        undefined,
++        Object {
++          "color": "red",
++          "fontSize": 12,
++        },
++      ]
++    }
++  >
++    2
++     / 
++    1
++  </Text>
++</View>
++`;
++
++exports[`renders when limit is set 1`] = `
++<View
++  style={
++    Object {
++      "paddingLeft": 4,
++      "paddingVertical": 4,
++    }
++  }
++>
++  <Text
++    accessible={true}
++    allowFontScaling={true}
++    ellipsizeMode="tail"
++    style={
++      Array [
++        Object {
++          "backgroundColor": "transparent",
++          "textAlign": "right",
++        },
++        undefined,
++        Object {
++          "color": "blue",
++          "fontSize": 12,
++        },
++      ]
++    }
++  >
++    1
++     / 
++    1
++  </Text>
++</View>
++`;
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/counter/index.js b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/counter/index.js
+new file mode 100644
+index 0000000..8abeb3e
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/counter/index.js
+@@ -0,0 +1,38 @@
++import PropTypes from 'prop-types';
++import React, { PureComponent } from 'react';
++import { View, Text } from 'react-native';
++
++import styles from './styles';
++
++export default class Counter extends PureComponent {
++  static propTypes = {
++    count: PropTypes.number.isRequired,
++    limit: PropTypes.number,
++
++    fontSize: PropTypes.number,
++
++    baseColor: PropTypes.string.isRequired,
++    errorColor: PropTypes.string.isRequired,
++  };
++
++  render() {
++    let { count, limit, baseColor, errorColor, fontSize, style } = this.props;
++
++    let textStyle = {
++      color: count > limit? errorColor : baseColor,
++      fontSize,
++    };
++
++    if (!limit) {
++      return null;
++    }
++
++    return (
++      <View style={styles.container}>
++        <Text style={[styles.text, style, textStyle]}>
++          {count} / {limit}
++        </Text>
++      </View>
++    );
++  }
++}
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/counter/styles.js b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/counter/styles.js
+new file mode 100644
+index 0000000..5a3a718
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/counter/styles.js
+@@ -0,0 +1,13 @@
++import { StyleSheet } from 'react-native';
++
++export default StyleSheet.create({
++  container: {
++    paddingVertical: 4,
++    paddingLeft: 4,
++  },
++
++  text: {
++    textAlign: 'right',
++    backgroundColor: 'transparent',
++  },
++});
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/counter/test.js b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/counter/test.js
+new file mode 100644
+index 0000000..5b70cf1
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/counter/test.js
+@@ -0,0 +1,40 @@
++import 'react-native';
++import React from 'react';
++import renderer from 'react-test-renderer';
++
++import Counter from '.';
++
++/* eslint-env jest */
++
++const props = {
++  baseColor: 'blue',
++  errorColor: 'red',
++  fontSize: 12,
++};
++
++it('renders null when limit is not set', () => {
++  let counter = renderer
++    .create(<Counter count={1} {...props} />)
++    .toJSON();
++
++  expect(counter)
++    .toBeNull();
++});
++
++it('renders when limit is set', () => {
++  let counter = renderer
++    .create(<Counter count={1} limit={1} {...props} />)
++    .toJSON();
++
++  expect(counter)
++    .toMatchSnapshot();
++});
++
++it('renders when limit is exceeded', () => {
++  let counter = renderer
++    .create(<Counter count={2} limit={1} {...props} />)
++    .toJSON();
++
++  expect(counter)
++    .toMatchSnapshot();
++});
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/field/__snapshots__/test.js.snap b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/field/__snapshots__/test.js.snap
+new file mode 100644
+index 0000000..caf3665
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/field/__snapshots__/test.js.snap
+@@ -0,0 +1,2128 @@
++// Jest Snapshot v1, https://goo.gl/fbAQLP
++
++exports[`renders 1`] = `
++<View
++  onResponderRelease={[Function]}
++  onStartShouldSetResponder={[Function]}
++  pointerEvents="auto"
++  style={undefined}
++>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "backgroundColor": "transparent",
++        "borderBottomColor": "rgba(0, 0, 0, 0.38)",
++        "borderBottomWidth": 0.5,
++        "height": 64,
++        "paddingBottom": 8,
++        "paddingTop": 32,
++      }
++    }
++  >
++    <View
++      collapsable={undefined}
++      style={
++        Object {
++          "position": "absolute",
++          "top": 36,
++        }
++      }
++    >
++      <Text
++        accessible={true}
++        allowFontScaling={true}
++        collapsable={undefined}
++        ellipsizeMode="tail"
++        numberOfLines={1}
++        style={
++          Object {
++            "color": "rgba(0, 0, 0, 0.38)",
++            "fontSize": 16,
++          }
++        }
++      >
++        test
++      </Text>
++    </View>
++    <View
++      style={
++        Object {
++          "flexDirection": "row",
++        }
++      }
++    >
++      <TextInput
++        allowFontScaling={true}
++        autoCapitalize="sentences"
++        disableFullscreenUI={true}
++        editable={true}
++        onBlur={[Function]}
++        onChange={[Function]}
++        onChangeText={[Function]}
++        onContentSizeChange={[Function]}
++        onFocus={[Function]}
++        selectionColor="rgb(0, 145, 234)"
++        style={
++          Array [
++            Object {
++              "flex": 1,
++              "margin": 0,
++              "padding": 0,
++              "top": 2,
++            },
++            Object {
++              "color": "rgba(0, 0, 0, .87)",
++              "fontSize": 16,
++              "height": 24,
++              "textAlign": "left",
++            },
++            undefined,
++          ]
++        }
++        underlineColorAndroid="transparent"
++        value=""
++      />
++    </View>
++  </View>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "flexDirection": "row",
++        "height": 8,
++      }
++    }
++  >
++    <View
++      style={
++        Object {
++          "flex": 1,
++        }
++      }
++    >
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgb(213, 0, 0)",
++              "fontSize": 0,
++              "opacity": 0,
++            }
++          }
++        />
++      </View>
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgba(0, 0, 0, .38)",
++              "fontSize": 12,
++              "opacity": 1,
++            }
++          }
++        />
++      </View>
++    </View>
++  </View>
++</View>
++`;
++
++exports[`renders accessory 1`] = `
++<View
++  onResponderRelease={[Function]}
++  onStartShouldSetResponder={[Function]}
++  pointerEvents="auto"
++  style={undefined}
++>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "backgroundColor": "transparent",
++        "borderBottomColor": "rgba(0, 0, 0, 0.38)",
++        "borderBottomWidth": 0.5,
++        "height": 64,
++        "paddingBottom": 8,
++        "paddingTop": 32,
++      }
++    }
++  >
++    <View
++      collapsable={undefined}
++      style={
++        Object {
++          "position": "absolute",
++          "top": 36,
++        }
++      }
++    >
++      <Text
++        accessible={true}
++        allowFontScaling={true}
++        collapsable={undefined}
++        ellipsizeMode="tail"
++        numberOfLines={1}
++        style={
++          Object {
++            "color": "rgba(0, 0, 0, 0.38)",
++            "fontSize": 16,
++          }
++        }
++      >
++        test
++      </Text>
++    </View>
++    <View
++      style={
++        Object {
++          "flexDirection": "row",
++        }
++      }
++    >
++      <TextInput
++        allowFontScaling={true}
++        autoCapitalize="sentences"
++        disableFullscreenUI={true}
++        editable={true}
++        onBlur={[Function]}
++        onChange={[Function]}
++        onChangeText={[Function]}
++        onContentSizeChange={[Function]}
++        onFocus={[Function]}
++        renderAccessory={[Function]}
++        selectionColor="rgb(0, 145, 234)"
++        style={
++          Array [
++            Object {
++              "flex": 1,
++              "margin": 0,
++              "padding": 0,
++              "top": 2,
++            },
++            Object {
++              "color": "rgba(0, 0, 0, .87)",
++              "fontSize": 16,
++              "height": 24,
++              "textAlign": "left",
++            },
++            undefined,
++          ]
++        }
++        underlineColorAndroid="transparent"
++        value=""
++      />
++      <View
++        style={
++          Object {
++            "alignSelf": "flex-start",
++            "justifyContent": "center",
++            "top": 2,
++          }
++        }
++      >
++        <Image />
++      </View>
++    </View>
++  </View>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "flexDirection": "row",
++        "height": 8,
++      }
++    }
++  >
++    <View
++      style={
++        Object {
++          "flex": 1,
++        }
++      }
++    >
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgb(213, 0, 0)",
++              "fontSize": 0,
++              "opacity": 0,
++            }
++          }
++        />
++      </View>
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgba(0, 0, 0, .38)",
++              "fontSize": 12,
++              "opacity": 1,
++            }
++          }
++        />
++      </View>
++    </View>
++  </View>
++</View>
++`;
++
++exports[`renders counter 1`] = `
++<View
++  onResponderRelease={[Function]}
++  onStartShouldSetResponder={[Function]}
++  pointerEvents="auto"
++  style={undefined}
++>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "backgroundColor": "transparent",
++        "borderBottomColor": "rgba(0, 0, 0, 0.38)",
++        "borderBottomWidth": 0.5,
++        "height": 64,
++        "paddingBottom": 8,
++        "paddingTop": 32,
++      }
++    }
++  >
++    <View
++      collapsable={undefined}
++      style={
++        Object {
++          "position": "absolute",
++          "top": 16,
++        }
++      }
++    >
++      <Text
++        accessible={true}
++        allowFontScaling={true}
++        collapsable={undefined}
++        ellipsizeMode="tail"
++        numberOfLines={1}
++        style={
++          Object {
++            "color": "rgba(0, 0, 0, 0.38)",
++            "fontSize": 12,
++          }
++        }
++      >
++        test
++      </Text>
++    </View>
++    <View
++      style={
++        Object {
++          "flexDirection": "row",
++        }
++      }
++    >
++      <TextInput
++        allowFontScaling={true}
++        autoCapitalize="sentences"
++        disableFullscreenUI={true}
++        editable={true}
++        onBlur={[Function]}
++        onChange={[Function]}
++        onChangeText={[Function]}
++        onContentSizeChange={[Function]}
++        onFocus={[Function]}
++        selectionColor="rgb(0, 145, 234)"
++        style={
++          Array [
++            Object {
++              "flex": 1,
++              "margin": 0,
++              "padding": 0,
++              "top": 2,
++            },
++            Object {
++              "color": "rgba(0, 0, 0, .87)",
++              "fontSize": 16,
++              "height": 24,
++              "textAlign": "left",
++            },
++            undefined,
++          ]
++        }
++        underlineColorAndroid="transparent"
++        value="text"
++      />
++    </View>
++  </View>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "flexDirection": "row",
++        "height": 24,
++      }
++    }
++  >
++    <View
++      style={
++        Object {
++          "flex": 1,
++        }
++      }
++    >
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgb(213, 0, 0)",
++              "fontSize": 0,
++              "opacity": 0,
++            }
++          }
++        />
++      </View>
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgba(0, 0, 0, .38)",
++              "fontSize": 12,
++              "opacity": 1,
++            }
++          }
++        />
++      </View>
++    </View>
++    <View
++      style={
++        Object {
++          "paddingLeft": 4,
++          "paddingVertical": 4,
++        }
++      }
++    >
++      <Text
++        accessible={true}
++        allowFontScaling={true}
++        ellipsizeMode="tail"
++        style={
++          Array [
++            Object {
++              "backgroundColor": "transparent",
++              "textAlign": "right",
++            },
++            undefined,
++            Object {
++              "color": "rgba(0, 0, 0, .38)",
++              "fontSize": 12,
++            },
++          ]
++        }
++      >
++        4
++         / 
++        10
++      </Text>
++    </View>
++  </View>
++</View>
++`;
++
++exports[`renders default value 1`] = `
++<View
++  onResponderRelease={[Function]}
++  onStartShouldSetResponder={[Function]}
++  pointerEvents="auto"
++  style={undefined}
++>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "backgroundColor": "transparent",
++        "borderBottomColor": "rgba(0, 0, 0, 0.38)",
++        "borderBottomWidth": 0.5,
++        "height": 64,
++        "paddingBottom": 8,
++        "paddingTop": 32,
++      }
++    }
++  >
++    <View
++      collapsable={undefined}
++      style={
++        Object {
++          "position": "absolute",
++          "top": 16,
++        }
++      }
++    >
++      <Text
++        accessible={true}
++        allowFontScaling={true}
++        collapsable={undefined}
++        ellipsizeMode="tail"
++        numberOfLines={1}
++        style={
++          Object {
++            "color": "rgba(0, 0, 0, 0.38)",
++            "fontSize": 12,
++          }
++        }
++      >
++        test
++      </Text>
++    </View>
++    <View
++      style={
++        Object {
++          "flexDirection": "row",
++        }
++      }
++    >
++      <TextInput
++        allowFontScaling={true}
++        autoCapitalize="sentences"
++        disableFullscreenUI={true}
++        editable={true}
++        onBlur={[Function]}
++        onChange={[Function]}
++        onChangeText={[Function]}
++        onContentSizeChange={[Function]}
++        onFocus={[Function]}
++        selectionColor="rgb(0, 145, 234)"
++        style={
++          Array [
++            Object {
++              "flex": 1,
++              "margin": 0,
++              "padding": 0,
++              "top": 2,
++            },
++            Object {
++              "color": "rgba(0, 0, 0, .38)",
++              "fontSize": 16,
++              "height": 24,
++              "textAlign": "left",
++            },
++            undefined,
++          ]
++        }
++        underlineColorAndroid="transparent"
++        value="text"
++      />
++    </View>
++  </View>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "flexDirection": "row",
++        "height": 8,
++      }
++    }
++  >
++    <View
++      style={
++        Object {
++          "flex": 1,
++        }
++      }
++    >
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgb(213, 0, 0)",
++              "fontSize": 0,
++              "opacity": 0,
++            }
++          }
++        />
++      </View>
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgba(0, 0, 0, .38)",
++              "fontSize": 12,
++              "opacity": 1,
++            }
++          }
++        />
++      </View>
++    </View>
++  </View>
++</View>
++`;
++
++exports[`renders disabled value 1`] = `
++<View
++  onResponderRelease={[Function]}
++  onStartShouldSetResponder={[Function]}
++  pointerEvents="none"
++  style={undefined}
++>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "backgroundColor": "transparent",
++        "height": 64,
++        "overflow": "hidden",
++        "paddingBottom": 8,
++        "paddingTop": 32,
++      }
++    }
++  >
++    <View
++      pointerEvents="none"
++      style={
++        Array [
++          Object {
++            "position": "absolute",
++          },
++          Object {
++            "borderColor": "rgba(0, 0, 0, .38)",
++            "borderStyle": "dotted",
++            "borderWidth": 1,
++            "bottom": 0,
++            "left": -1.5,
++            "right": -1.5,
++            "top": -2,
++          },
++        ]
++      }
++    />
++    <View
++      collapsable={undefined}
++      style={
++        Object {
++          "position": "absolute",
++          "top": 16,
++        }
++      }
++    >
++      <Text
++        accessible={true}
++        allowFontScaling={true}
++        collapsable={undefined}
++        ellipsizeMode="tail"
++        numberOfLines={1}
++        style={
++          Object {
++            "color": "rgba(0, 0, 0, 0.38)",
++            "fontSize": 12,
++          }
++        }
++      >
++        test
++      </Text>
++    </View>
++    <View
++      style={
++        Object {
++          "flexDirection": "row",
++        }
++      }
++    >
++      <TextInput
++        allowFontScaling={true}
++        autoCapitalize="sentences"
++        disableFullscreenUI={true}
++        editable={false}
++        onBlur={[Function]}
++        onChange={[Function]}
++        onChangeText={[Function]}
++        onContentSizeChange={[Function]}
++        onFocus={[Function]}
++        selectionColor="rgb(0, 145, 234)"
++        style={
++          Array [
++            Object {
++              "flex": 1,
++              "margin": 0,
++              "padding": 0,
++              "top": 2,
++            },
++            Object {
++              "color": "rgba(0, 0, 0, .38)",
++              "fontSize": 16,
++              "height": 24,
++              "textAlign": "left",
++            },
++            undefined,
++          ]
++        }
++        underlineColorAndroid="transparent"
++        value="text"
++      />
++    </View>
++  </View>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "flexDirection": "row",
++        "height": 8,
++      }
++    }
++  >
++    <View
++      style={
++        Object {
++          "flex": 1,
++        }
++      }
++    >
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgb(213, 0, 0)",
++              "fontSize": 0,
++              "opacity": 0,
++            }
++          }
++        />
++      </View>
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgba(0, 0, 0, .38)",
++              "fontSize": 12,
++              "opacity": 1,
++            }
++          }
++        />
++      </View>
++    </View>
++  </View>
++</View>
++`;
++
++exports[`renders error 1`] = `
++<View
++  onResponderRelease={[Function]}
++  onStartShouldSetResponder={[Function]}
++  pointerEvents="auto"
++  style={undefined}
++>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "backgroundColor": "transparent",
++        "borderBottomColor": "rgba(213, 0, 0, 1)",
++        "borderBottomWidth": 2,
++        "height": 64,
++        "paddingBottom": 8,
++        "paddingTop": 32,
++      }
++    }
++  >
++    <View
++      collapsable={undefined}
++      style={
++        Object {
++          "position": "absolute",
++          "top": 36,
++        }
++      }
++    >
++      <Text
++        accessible={true}
++        allowFontScaling={true}
++        collapsable={undefined}
++        ellipsizeMode="tail"
++        numberOfLines={1}
++        style={
++          Object {
++            "color": "rgba(213, 0, 0, 1)",
++            "fontSize": 16,
++          }
++        }
++      >
++        test
++      </Text>
++    </View>
++    <View
++      style={
++        Object {
++          "flexDirection": "row",
++        }
++      }
++    >
++      <TextInput
++        allowFontScaling={true}
++        autoCapitalize="sentences"
++        disableFullscreenUI={true}
++        editable={true}
++        error="message"
++        onBlur={[Function]}
++        onChange={[Function]}
++        onChangeText={[Function]}
++        onContentSizeChange={[Function]}
++        onFocus={[Function]}
++        selectionColor="rgb(0, 145, 234)"
++        style={
++          Array [
++            Object {
++              "flex": 1,
++              "margin": 0,
++              "padding": 0,
++              "top": 2,
++            },
++            Object {
++              "color": "rgba(0, 0, 0, .87)",
++              "fontSize": 16,
++              "height": 24,
++              "textAlign": "left",
++            },
++            undefined,
++          ]
++        }
++        underlineColorAndroid="transparent"
++        value=""
++      />
++    </View>
++  </View>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "flexDirection": "row",
++        "height": 24,
++      }
++    }
++  >
++    <View
++      style={
++        Object {
++          "flex": 1,
++        }
++      }
++    >
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgb(213, 0, 0)",
++              "fontSize": 12,
++              "opacity": 1,
++            }
++          }
++        >
++          message
++        </Text>
++      </View>
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgba(0, 0, 0, .38)",
++              "fontSize": 12,
++              "opacity": 0,
++            }
++          }
++        />
++      </View>
++    </View>
++  </View>
++</View>
++`;
++
++exports[`renders multiline value 1`] = `
++<View
++  onResponderRelease={[Function]}
++  onStartShouldSetResponder={[Function]}
++  pointerEvents="auto"
++  style={undefined}
++>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "backgroundColor": "transparent",
++        "borderBottomColor": "rgba(0, 0, 0, 0.38)",
++        "borderBottomWidth": 0.5,
++        "height": 64,
++        "paddingBottom": 8,
++        "paddingTop": 32,
++      }
++    }
++  >
++    <View
++      collapsable={undefined}
++      style={
++        Object {
++          "position": "absolute",
++          "top": 16,
++        }
++      }
++    >
++      <Text
++        accessible={true}
++        allowFontScaling={true}
++        collapsable={undefined}
++        ellipsizeMode="tail"
++        numberOfLines={1}
++        style={
++          Object {
++            "color": "rgba(0, 0, 0, 0.38)",
++            "fontSize": 12,
++          }
++        }
++      >
++        test
++      </Text>
++    </View>
++    <View
++      style={
++        Object {
++          "flexDirection": "row",
++        }
++      }
++    >
++      <TextInput
++        allowFontScaling={true}
++        autoCapitalize="sentences"
++        disableFullscreenUI={true}
++        editable={true}
++        multiline={true}
++        onBlur={[Function]}
++        onChange={[Function]}
++        onChangeText={[Function]}
++        onContentSizeChange={[Function]}
++        onFocus={[Function]}
++        selectionColor="rgb(0, 145, 234)"
++        style={
++          Array [
++            Object {
++              "flex": 1,
++              "margin": 0,
++              "padding": 0,
++              "top": 2,
++            },
++            Object {
++              "color": "rgba(0, 0, 0, .87)",
++              "fontSize": 16,
++              "height": 48,
++              "textAlign": "left",
++              "top": -1,
++            },
++            undefined,
++          ]
++        }
++        underlineColorAndroid="transparent"
++        value="text"
++      />
++    </View>
++  </View>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "flexDirection": "row",
++        "height": 8,
++      }
++    }
++  >
++    <View
++      style={
++        Object {
++          "flex": 1,
++        }
++      }
++    >
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgb(213, 0, 0)",
++              "fontSize": 0,
++              "opacity": 0,
++            }
++          }
++        />
++      </View>
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgba(0, 0, 0, .38)",
++              "fontSize": 12,
++              "opacity": 1,
++            }
++          }
++        />
++      </View>
++    </View>
++  </View>
++</View>
++`;
++
++exports[`renders prefix 1`] = `
++<View
++  onResponderRelease={[Function]}
++  onStartShouldSetResponder={[Function]}
++  pointerEvents="auto"
++  style={undefined}
++>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "backgroundColor": "transparent",
++        "borderBottomColor": "rgba(0, 0, 0, 0.38)",
++        "borderBottomWidth": 0.5,
++        "height": 64,
++        "paddingBottom": 8,
++        "paddingTop": 32,
++      }
++    }
++  >
++    <View
++      collapsable={undefined}
++      style={
++        Object {
++          "position": "absolute",
++          "top": 16,
++        }
++      }
++    >
++      <Text
++        accessible={true}
++        allowFontScaling={true}
++        collapsable={undefined}
++        ellipsizeMode="tail"
++        numberOfLines={1}
++        style={
++          Object {
++            "color": "rgba(0, 0, 0, 0.38)",
++            "fontSize": 12,
++          }
++        }
++      >
++        test
++      </Text>
++    </View>
++    <View
++      style={
++        Object {
++          "flexDirection": "row",
++        }
++      }
++    >
++      <View
++        collapsable={undefined}
++        style={
++          Object {
++            "alignSelf": "flex-start",
++            "height": 24,
++            "justifyContent": "center",
++            "opacity": 1,
++            "paddingRight": 8,
++            "top": 2,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          style={
++            Object {
++              "color": "rgba(0, 0, 0, .38)",
++              "fontSize": 16,
++              "textAlign": "left",
++            }
++          }
++        >
++          $
++        </Text>
++      </View>
++      <TextInput
++        allowFontScaling={true}
++        autoCapitalize="sentences"
++        disableFullscreenUI={true}
++        editable={true}
++        onBlur={[Function]}
++        onChange={[Function]}
++        onChangeText={[Function]}
++        onContentSizeChange={[Function]}
++        onFocus={[Function]}
++        prefix="$"
++        selectionColor="rgb(0, 145, 234)"
++        style={
++          Array [
++            Object {
++              "flex": 1,
++              "margin": 0,
++              "padding": 0,
++              "top": 2,
++            },
++            Object {
++              "color": "rgba(0, 0, 0, .87)",
++              "fontSize": 16,
++              "height": 24,
++              "textAlign": "left",
++            },
++            undefined,
++          ]
++        }
++        underlineColorAndroid="transparent"
++        value="text"
++      />
++    </View>
++  </View>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "flexDirection": "row",
++        "height": 8,
++      }
++    }
++  >
++    <View
++      style={
++        Object {
++          "flex": 1,
++        }
++      }
++    >
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgb(213, 0, 0)",
++              "fontSize": 0,
++              "opacity": 0,
++            }
++          }
++        />
++      </View>
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgba(0, 0, 0, .38)",
++              "fontSize": 12,
++              "opacity": 1,
++            }
++          }
++        />
++      </View>
++    </View>
++  </View>
++</View>
++`;
++
++exports[`renders restriction 1`] = `
++<View
++  onResponderRelease={[Function]}
++  onStartShouldSetResponder={[Function]}
++  pointerEvents="auto"
++  style={undefined}
++>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "backgroundColor": "transparent",
++        "borderBottomColor": "rgb(213, 0, 0)",
++        "borderBottomWidth": 2,
++        "height": 64,
++        "paddingBottom": 8,
++        "paddingTop": 32,
++      }
++    }
++  >
++    <View
++      collapsable={undefined}
++      style={
++        Object {
++          "position": "absolute",
++          "top": 16,
++        }
++      }
++    >
++      <Text
++        accessible={true}
++        allowFontScaling={true}
++        collapsable={undefined}
++        ellipsizeMode="tail"
++        numberOfLines={1}
++        style={
++          Object {
++            "color": "rgb(213, 0, 0)",
++            "fontSize": 12,
++          }
++        }
++      >
++        test
++      </Text>
++    </View>
++    <View
++      style={
++        Object {
++          "flexDirection": "row",
++        }
++      }
++    >
++      <TextInput
++        allowFontScaling={true}
++        autoCapitalize="sentences"
++        disableFullscreenUI={true}
++        editable={true}
++        onBlur={[Function]}
++        onChange={[Function]}
++        onChangeText={[Function]}
++        onContentSizeChange={[Function]}
++        onFocus={[Function]}
++        selectionColor="rgb(0, 145, 234)"
++        style={
++          Array [
++            Object {
++              "flex": 1,
++              "margin": 0,
++              "padding": 0,
++              "top": 2,
++            },
++            Object {
++              "color": "rgba(0, 0, 0, .87)",
++              "fontSize": 16,
++              "height": 24,
++              "textAlign": "left",
++            },
++            undefined,
++          ]
++        }
++        underlineColorAndroid="transparent"
++        value="text"
++      />
++    </View>
++  </View>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "flexDirection": "row",
++        "height": 24,
++      }
++    }
++  >
++    <View
++      style={
++        Object {
++          "flex": 1,
++        }
++      }
++    >
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgb(213, 0, 0)",
++              "fontSize": 0,
++              "opacity": 0,
++            }
++          }
++        />
++      </View>
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgba(0, 0, 0, .38)",
++              "fontSize": 12,
++              "opacity": 1,
++            }
++          }
++        />
++      </View>
++    </View>
++    <View
++      style={
++        Object {
++          "paddingLeft": 4,
++          "paddingVertical": 4,
++        }
++      }
++    >
++      <Text
++        accessible={true}
++        allowFontScaling={true}
++        ellipsizeMode="tail"
++        style={
++          Array [
++            Object {
++              "backgroundColor": "transparent",
++              "textAlign": "right",
++            },
++            undefined,
++            Object {
++              "color": "rgb(213, 0, 0)",
++              "fontSize": 12,
++            },
++          ]
++        }
++      >
++        4
++         / 
++        2
++      </Text>
++    </View>
++  </View>
++</View>
++`;
++
++exports[`renders suffix 1`] = `
++<View
++  onResponderRelease={[Function]}
++  onStartShouldSetResponder={[Function]}
++  pointerEvents="auto"
++  style={undefined}
++>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "backgroundColor": "transparent",
++        "borderBottomColor": "rgba(0, 0, 0, 0.38)",
++        "borderBottomWidth": 0.5,
++        "height": 64,
++        "paddingBottom": 8,
++        "paddingTop": 32,
++      }
++    }
++  >
++    <View
++      collapsable={undefined}
++      style={
++        Object {
++          "position": "absolute",
++          "top": 16,
++        }
++      }
++    >
++      <Text
++        accessible={true}
++        allowFontScaling={true}
++        collapsable={undefined}
++        ellipsizeMode="tail"
++        numberOfLines={1}
++        style={
++          Object {
++            "color": "rgba(0, 0, 0, 0.38)",
++            "fontSize": 12,
++          }
++        }
++      >
++        test
++      </Text>
++    </View>
++    <View
++      style={
++        Object {
++          "flexDirection": "row",
++        }
++      }
++    >
++      <TextInput
++        allowFontScaling={true}
++        autoCapitalize="sentences"
++        disableFullscreenUI={true}
++        editable={true}
++        onBlur={[Function]}
++        onChange={[Function]}
++        onChangeText={[Function]}
++        onContentSizeChange={[Function]}
++        onFocus={[Function]}
++        selectionColor="rgb(0, 145, 234)"
++        style={
++          Array [
++            Object {
++              "flex": 1,
++              "margin": 0,
++              "padding": 0,
++              "top": 2,
++            },
++            Object {
++              "color": "rgba(0, 0, 0, .87)",
++              "fontSize": 16,
++              "height": 24,
++              "textAlign": "left",
++            },
++            undefined,
++          ]
++        }
++        suffix=".com"
++        underlineColorAndroid="transparent"
++        value="text"
++      />
++      <View
++        collapsable={undefined}
++        style={
++          Object {
++            "alignSelf": "flex-start",
++            "height": 24,
++            "justifyContent": "center",
++            "opacity": 1,
++            "paddingLeft": 8,
++            "top": 2,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          style={
++            Object {
++              "color": "rgba(0, 0, 0, .38)",
++              "fontSize": 16,
++              "textAlign": "right",
++            }
++          }
++        >
++          .com
++        </Text>
++      </View>
++    </View>
++  </View>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "flexDirection": "row",
++        "height": 8,
++      }
++    }
++  >
++    <View
++      style={
++        Object {
++          "flex": 1,
++        }
++      }
++    >
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgb(213, 0, 0)",
++              "fontSize": 0,
++              "opacity": 0,
++            }
++          }
++        />
++      </View>
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgba(0, 0, 0, .38)",
++              "fontSize": 12,
++              "opacity": 1,
++            }
++          }
++        />
++      </View>
++    </View>
++  </View>
++</View>
++`;
++
++exports[`renders title 1`] = `
++<View
++  onResponderRelease={[Function]}
++  onStartShouldSetResponder={[Function]}
++  pointerEvents="auto"
++  style={undefined}
++>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "backgroundColor": "transparent",
++        "borderBottomColor": "rgba(0, 0, 0, 0.38)",
++        "borderBottomWidth": 0.5,
++        "height": 64,
++        "paddingBottom": 8,
++        "paddingTop": 32,
++      }
++    }
++  >
++    <View
++      collapsable={undefined}
++      style={
++        Object {
++          "position": "absolute",
++          "top": 36,
++        }
++      }
++    >
++      <Text
++        accessible={true}
++        allowFontScaling={true}
++        collapsable={undefined}
++        ellipsizeMode="tail"
++        numberOfLines={1}
++        style={
++          Object {
++            "color": "rgba(0, 0, 0, 0.38)",
++            "fontSize": 16,
++          }
++        }
++      >
++        test
++      </Text>
++    </View>
++    <View
++      style={
++        Object {
++          "flexDirection": "row",
++        }
++      }
++    >
++      <TextInput
++        allowFontScaling={true}
++        autoCapitalize="sentences"
++        disableFullscreenUI={true}
++        editable={true}
++        onBlur={[Function]}
++        onChange={[Function]}
++        onChangeText={[Function]}
++        onContentSizeChange={[Function]}
++        onFocus={[Function]}
++        selectionColor="rgb(0, 145, 234)"
++        style={
++          Array [
++            Object {
++              "flex": 1,
++              "margin": 0,
++              "padding": 0,
++              "top": 2,
++            },
++            Object {
++              "color": "rgba(0, 0, 0, .87)",
++              "fontSize": 16,
++              "height": 24,
++              "textAlign": "left",
++            },
++            undefined,
++          ]
++        }
++        underlineColorAndroid="transparent"
++        value=""
++      />
++    </View>
++  </View>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "flexDirection": "row",
++        "height": 24,
++      }
++    }
++  >
++    <View
++      style={
++        Object {
++          "flex": 1,
++        }
++      }
++    >
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgb(213, 0, 0)",
++              "fontSize": 12,
++              "opacity": 0,
++            }
++          }
++        />
++      </View>
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgba(0, 0, 0, .38)",
++              "fontSize": 12,
++              "opacity": 1,
++            }
++          }
++        >
++          field
++        </Text>
++      </View>
++    </View>
++  </View>
++</View>
++`;
++
++exports[`renders value 1`] = `
++<View
++  onResponderRelease={[Function]}
++  onStartShouldSetResponder={[Function]}
++  pointerEvents="auto"
++  style={undefined}
++>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "backgroundColor": "transparent",
++        "borderBottomColor": "rgba(0, 0, 0, 0.38)",
++        "borderBottomWidth": 0.5,
++        "height": 64,
++        "paddingBottom": 8,
++        "paddingTop": 32,
++      }
++    }
++  >
++    <View
++      collapsable={undefined}
++      style={
++        Object {
++          "position": "absolute",
++          "top": 16,
++        }
++      }
++    >
++      <Text
++        accessible={true}
++        allowFontScaling={true}
++        collapsable={undefined}
++        ellipsizeMode="tail"
++        numberOfLines={1}
++        style={
++          Object {
++            "color": "rgba(0, 0, 0, 0.38)",
++            "fontSize": 12,
++          }
++        }
++      >
++        test
++      </Text>
++    </View>
++    <View
++      style={
++        Object {
++          "flexDirection": "row",
++        }
++      }
++    >
++      <TextInput
++        allowFontScaling={true}
++        autoCapitalize="sentences"
++        disableFullscreenUI={true}
++        editable={true}
++        onBlur={[Function]}
++        onChange={[Function]}
++        onChangeText={[Function]}
++        onContentSizeChange={[Function]}
++        onFocus={[Function]}
++        selectionColor="rgb(0, 145, 234)"
++        style={
++          Array [
++            Object {
++              "flex": 1,
++              "margin": 0,
++              "padding": 0,
++              "top": 2,
++            },
++            Object {
++              "color": "rgba(0, 0, 0, .87)",
++              "fontSize": 16,
++              "height": 24,
++              "textAlign": "left",
++            },
++            undefined,
++          ]
++        }
++        underlineColorAndroid="transparent"
++        value="text"
++      />
++    </View>
++  </View>
++  <View
++    collapsable={undefined}
++    style={
++      Object {
++        "flexDirection": "row",
++        "height": 8,
++      }
++    }
++  >
++    <View
++      style={
++        Object {
++          "flex": 1,
++        }
++      }
++    >
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgb(213, 0, 0)",
++              "fontSize": 0,
++              "opacity": 0,
++            }
++          }
++        />
++      </View>
++      <View
++        style={
++          Object {
++            "alignItems": "flex-start",
++            "bottom": 0,
++            "left": 0,
++            "paddingVertical": 4,
++            "position": "absolute",
++            "right": 0,
++            "top": 0,
++          }
++        }
++      >
++        <Text
++          accessible={true}
++          allowFontScaling={true}
++          collapsable={undefined}
++          ellipsizeMode="tail"
++          numberOfLines={1}
++          style={
++            Object {
++              "backgroundColor": "transparent",
++              "color": "rgba(0, 0, 0, .38)",
++              "fontSize": 12,
++              "opacity": 1,
++            }
++          }
++        />
++      </View>
++    </View>
++  </View>
++</View>
++`;
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/field/index.js b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/field/index.js
+new file mode 100644
+index 0000000..d981017
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/field/index.js
+@@ -0,0 +1,545 @@
++import PropTypes from 'prop-types';
++import React, { PureComponent } from 'react';
++import {
++  View,
++  Text,
++  TextInput,
++  Animated,
++  StyleSheet,
++  Platform,
++  ViewPropTypes,
++  I18nManager,
++} from 'react-native';
++
++import RN from 'react-native/package.json';
++
++import Line from '../line';
++import Label from '../label';
++import Affix from '../affix';
++import Helper from '../helper';
++import Counter from '../counter';
++
++import styles from './styles.js';
++
++export default class TextField extends PureComponent {
++  static defaultProps = {
++    underlineColorAndroid: 'transparent',
++    disableFullscreenUI: true,
++    autoCapitalize: 'sentences',
++    editable: true,
++
++    animationDuration: 225,
++
++    fontSize: 16,
++    titleFontSize: 12,
++    labelFontSize: 12,
++    labelHeight: 32,
++    labelPadding: 4,
++    inputContainerPadding: 8,
++
++    tintColor: 'rgb(0, 145, 234)',
++    textColor: 'rgba(0, 0, 0, .87)',
++    baseColor: 'rgba(0, 0, 0, .38)',
++
++    errorColor: 'rgb(213, 0, 0)',
++
++    lineWidth: StyleSheet.hairlineWidth,
++    activeLineWidth: 2,
++
++    disabled: false,
++    disabledLineType: 'dotted',
++    disabledLineWidth: 1,
++  };
++
++  static propTypes = {
++    ...TextInput.propTypes,
++
++    animationDuration: PropTypes.number,
++
++    fontSize: PropTypes.number,
++    titleFontSize: PropTypes.number,
++    labelFontSize: PropTypes.number,
++    labelHeight: PropTypes.number,
++    labelPadding: PropTypes.number,
++    inputContainerPadding: PropTypes.number,
++
++    tintColor: PropTypes.string,
++    textColor: PropTypes.string,
++    baseColor: PropTypes.string,
++
++    label: PropTypes.string.isRequired,
++    title: PropTypes.string,
++
++    characterRestriction: PropTypes.number,
++
++    error: PropTypes.string,
++    errorColor: PropTypes.string,
++
++    lineWidth: PropTypes.number,
++    activeLineWidth: PropTypes.number,
++
++    disabled: PropTypes.bool,
++    disabledLineType: Line.propTypes.type,
++    disabledLineWidth: PropTypes.number,
++
++    renderAccessory: PropTypes.func,
++
++    prefix: PropTypes.string,
++    suffix: PropTypes.string,
++
++  };
++
++  constructor(props) {
++    super(props);
++
++    this.onBlur = this.onBlur.bind(this);
++    this.onFocus = this.onFocus.bind(this);
++    this.onPress = this.focus.bind(this);
++    this.onChange = this.onChange.bind(this);
++    this.onChangeText = this.onChangeText.bind(this);
++    this.onContentSizeChange = this.onContentSizeChange.bind(this);
++    this.onFocusAnimationEnd = this.onFocusAnimationEnd.bind(this);
++
++    this.updateRef = this.updateRef.bind(this, 'input');
++
++    let { value, error, fontSize } = this.props;
++
++    this.mounted = false;
++    this.state = {
++      text: value,
++
++      focus: new Animated.Value(this.focusState(error, false)),
++      focused: false,
++      receivedFocus: false,
++
++      error: error,
++      errored: !!error,
++
++      height: fontSize * 1.5,
++    };
++  }
++
++  componentWillReceiveProps(props) {
++    let { error } = this.state;
++
++    if (null != props.value) {
++      this.setState({ text: props.value });
++    }
++
++    if (props.error && props.error !== error) {
++      this.setState({ error: props.error });
++    }
++
++    if (props.error !== this.props.error) {
++      this.setState({ errored: !!props.error });
++    }
++  }
++
++  componentDidMount() {
++    this.mounted = true;
++  }
++
++  componentWillUnmount() {
++    this.mounted = false;
++  }
++
++  componentWillUpdate(props, state) {
++    let { error, animationDuration: duration } = this.props;
++    let { focus, focused } = this.state;
++
++    if (props.error !== error || focused ^ state.focused) {
++      let toValue = this.focusState(props.error, state.focused);
++
++      Animated
++        .timing(focus, { toValue, duration })
++        .start(this.onFocusAnimationEnd);
++    }
++  }
++
++  updateRef(name, ref) {
++    this[name] = ref;
++  }
++
++  focusState(error, focused) {
++    return error? -1 : (focused? 1 : 0);
++  }
++
++  focus() {
++    let { disabled, editable } = this.props;
++
++    if (!disabled && editable) {
++      this.input.focus();
++    }
++  }
++
++  blur() {
++    this.input.blur();
++  }
++
++  clear() {
++    this.input.clear();
++
++    /* onChangeText is not triggered by .clear() */
++    this.onChangeText('');
++  }
++
++  value() {
++    let { text, receivedFocus } = this.state;
++    let { value, defaultValue } = this.props;
++
++    return (receivedFocus || null != value || null == defaultValue)?
++      text:
++      defaultValue;
++  }
++
++  isFocused() {
++    return this.input.isFocused();
++  }
++
++  isRestricted() {
++    let { characterRestriction } = this.props;
++    let { text = '' } = this.state;
++
++    return characterRestriction < text.length;
++  }
++
++  onFocus(event) {
++    let { onFocus, clearTextOnFocus } = this.props;
++
++    if ('function' === typeof onFocus) {
++      onFocus(event);
++    }
++
++    if (clearTextOnFocus) {
++      this.clear();
++    }
++
++    this.setState({ focused: true, receivedFocus: true });
++  }
++
++  onBlur(event) {
++    let { onBlur } = this.props;
++
++    if ('function' === typeof onBlur) {
++      onBlur(event);
++    }
++
++    this.setState({ focused: false });
++  }
++
++  onChange(event) {
++    let { onChange, multiline } = this.props;
++
++    if ('function' === typeof onChange) {
++      onChange(event);
++    }
++
++    /* XXX: onContentSizeChange is not called on RN 0.44 and 0.45 */
++    if (multiline && 'android' === Platform.OS) {
++      if (/^0\.4[45]\./.test(RN.version)) {
++        this.onContentSizeChange(event);
++      }
++    }
++  }
++
++  onChangeText(text) {
++    let { onChangeText } = this.props;
++
++    this.setState({ text });
++
++    if ('function' === typeof onChangeText) {
++      onChangeText(text);
++    }
++  }
++
++  onContentSizeChange(event) {
++    let { onContentSizeChange, fontSize } = this.props;
++    let { height } = event.nativeEvent.contentSize;
++
++    if ('function' === typeof onContentSizeChange) {
++      onContentSizeChange(event);
++    }
++
++    this.setState({
++      height: Math.max(
++        fontSize * 1.5,
++        Math.ceil(height) + Platform.select({ ios: 5, android: 1 })
++      ),
++    });
++  }
++
++  onFocusAnimationEnd() {
++    if (this.mounted) {
++      this.setState((state, { error }) => ({ error }));
++    }
++  }
++
++  renderAccessory() {
++    let { renderAccessory } = this.props;
++
++    if ('function' !== typeof renderAccessory) {
++      return null;
++    }
++
++    return (
++      <View style={styles.accessory}>
++        {renderAccessory()}
++      </View>
++    );
++  }
++
++  renderAffix(type, active, focused) {
++    let {
++      [type]: affix,
++      fontSize,
++      baseColor,
++      animationDuration,
++      affixTextStyle,
++    } = this.props;
++
++    if (null == affix) {
++      return null;
++    }
++
++    let props = {
++      type,
++      active,
++      focused,
++      fontSize,
++      baseColor,
++      animationDuration,
++    };
++
++    return (
++      <Affix style={affixTextStyle} {...props}>{affix}</Affix>
++    );
++  }
++
++  render() {
++    let { receivedFocus, focus, focused, error, errored, height, text = '' } = this.state;
++    let {
++      style: inputStyleOverrides,
++      label,
++      title,
++      value,
++      defaultValue,
++      characterRestriction: limit,
++      editable,
++      disabled,
++      disabledLineType,
++      disabledLineWidth,
++      animationDuration,
++      fontSize,
++      titleFontSize,
++      labelFontSize,
++      labelHeight,
++      labelPadding,
++      inputContainerPadding,
++      labelTextStyle,
++      titleTextStyle,
++      tintColor,
++      baseColor,
++      textColor,
++      errorColor,
++      lineWidth,
++      activeLineWidth,
++      containerStyle,
++      inputContainerStyle: inputContainerStyleOverrides,
++      clearTextOnFocus,
++      ...props
++    } = this.props;
++
++    if (props.multiline && props.height) {
++      /* Disable autogrow if height is passed as prop */
++      height = props.height;
++    }
++
++    let defaultVisible = !(receivedFocus || null != value || null == defaultValue);
++
++    value = defaultVisible?
++      defaultValue:
++      text;
++
++    let active = !!(value || props.placeholder);
++    let count = value.length;
++    let restricted = limit < count;
++
++    let textAlign = I18nManager.isRTL?
++      'right':
++      'left';
++
++    let borderBottomColor = restricted?
++      errorColor:
++      focus.interpolate({
++        inputRange: [-1, 0, 1],
++        outputRange: [errorColor, baseColor, tintColor],
++      });
++
++    let borderBottomWidth = restricted?
++      activeLineWidth:
++      focus.interpolate({
++        inputRange: [-1, 0, 1],
++        outputRange: [activeLineWidth, lineWidth, activeLineWidth],
++      });
++
++    let inputContainerStyle = {
++      paddingTop: labelHeight,
++      paddingBottom: inputContainerPadding,
++
++      ...(disabled?
++        { overflow: 'hidden' }:
++        { borderBottomColor, borderBottomWidth }),
++
++      ...(props.multiline?
++        { height: 'web' === Platform.OS ? 'auto' : labelHeight + inputContainerPadding + height }:
++        { height: labelHeight + inputContainerPadding + fontSize * 1.5 }),
++    };
++
++    let inputStyle = {
++      fontSize,
++      textAlign,
++
++      color: (disabled || defaultVisible)?
++        baseColor:
++        textColor,
++
++      ...(props.multiline?
++        {
++          height: fontSize * 1.5 + height,
++
++          ...Platform.select({
++            ios: { top: -1 },
++            android: { textAlignVertical: 'top' },
++          }),
++        }:
++        { height: fontSize * 1.5 }),
++    };
++
++    let errorStyle = {
++      color: errorColor,
++
++      opacity: focus.interpolate({
++        inputRange: [-1, 0, 1],
++        outputRange: [1, 0, 0],
++      }),
++
++      fontSize: title?
++        titleFontSize:
++        focus.interpolate({
++          inputRange:  [-1, 0, 1],
++          outputRange: [titleFontSize, 0, 0],
++        }),
++    };
++
++    let titleStyle = {
++      color: baseColor,
++
++      opacity: focus.interpolate({
++        inputRange: [-1, 0, 1],
++        outputRange: [0, 1, 1],
++      }),
++
++      fontSize: titleFontSize,
++    };
++
++    let helperContainerStyle = {
++      flexDirection: 'row',
++      height: (title || limit)?
++        titleFontSize * 2:
++        focus.interpolate({
++          inputRange:  [-1, 0, 1],
++          outputRange: [titleFontSize * 2, 8, 8],
++        }),
++    };
++
++    let containerProps = {
++      style: containerStyle,
++      onStartShouldSetResponder: () => true,
++      onResponderRelease: this.onPress,
++      pointerEvents: !disabled && editable?
++        'auto':
++        'none',
++    };
++
++    let inputContainerProps = {
++      style: [
++        styles.inputContainer,
++        inputContainerStyle,
++        inputContainerStyleOverrides,
++      ],
++    };
++
++    let lineProps = {
++      type: disabledLineType,
++      width: disabledLineWidth,
++      color: baseColor,
++    };
++
++    let labelProps = {
++      baseSize: labelHeight,
++      basePadding: labelPadding,
++      fontSize,
++      activeFontSize: labelFontSize,
++      tintColor,
++      baseColor,
++      errorColor,
++      animationDuration,
++      active,
++      focused,
++      errored,
++      restricted,
++      style: labelTextStyle,
++    };
++
++    let counterProps = {
++      baseColor,
++      errorColor,
++      count,
++      limit,
++      fontSize: titleFontSize,
++      style: titleTextStyle,
++    };
++
++    return (
++      <View {...containerProps}>
++        <Animated.View {...inputContainerProps}>
++          {disabled && <Line {...lineProps} />}
++
++          <Label {...labelProps}>{label}</Label>
++
++          <View style={styles.row}>
++            {this.renderAffix('prefix', active, focused)}
++
++            <TextInput
++              style={[styles.input, inputStyle, inputStyleOverrides]}
++              selectionColor={tintColor}
++
++              {...props}
++
++              editable={!disabled && editable}
++              onChange={this.onChange}
++              onChangeText={this.onChangeText}
++              onContentSizeChange={this.onContentSizeChange}
++              onFocus={this.onFocus}
++              onBlur={this.onBlur}
++              value={value}
++              ref={this.updateRef}
++            />
++
++            {this.renderAffix('suffix', active, focused)}
++            {this.renderAccessory()}
++          </View>
++        </Animated.View>
++
++        <Animated.View style={helperContainerStyle}>
++          <View style={styles.flex}>
++            <Helper style={[errorStyle, titleTextStyle]}>{error}</Helper>
++            <Helper style={[titleStyle, titleTextStyle]}>{title}</Helper>
++          </View>
++
++          <Counter {...counterProps} />
++        </Animated.View>
++      </View>
++    );
++  }
++}
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/field/styles.js b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/field/styles.js
+new file mode 100644
+index 0000000..6864adf
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/field/styles.js
+@@ -0,0 +1,28 @@
++import { StyleSheet } from 'react-native';
++
++export default StyleSheet.create({
++  inputContainer: {
++    backgroundColor: 'transparent',
++  },
++
++  input: {
++    top: 2,
++    padding: 0,
++    margin: 0,
++    flex: 1,
++  },
++
++  row: {
++    flexDirection: 'row',
++  },
++
++  flex: {
++    flex: 1,
++  },
++
++  accessory: {
++    top: 2,
++    justifyContent: 'center',
++    alignSelf: 'flex-start',
++  },
++});
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/field/test.js b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/field/test.js
+new file mode 100644
+index 0000000..27a3629
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/field/test.js
+@@ -0,0 +1,121 @@
++import { Image } from 'react-native';
++import React from 'react';
++import renderer from 'react-test-renderer';
++
++import TextField from '.';
++
++const props = {
++  label: 'test',
++};
++
++/* eslint-env jest */
++
++it('renders', () => {
++  let field = renderer
++    .create(<TextField {...props} />)
++    .toJSON();
++
++  expect(field)
++    .toMatchSnapshot();
++});
++
++it('renders value', () => {
++  let field = renderer
++    .create(<TextField {...props} value='text' />)
++    .toJSON();
++
++  expect(field)
++    .toMatchSnapshot();
++});
++
++it('renders disabled value', () => {
++  let field = renderer
++    .create(<TextField {...props} value='text' disabled />)
++    .toJSON();
++
++  expect(field)
++    .toMatchSnapshot();
++});
++
++it('renders default value', () => {
++  let field = renderer
++    .create(<TextField {...props} defaultValue='text' />)
++    .toJSON();
++
++  expect(field)
++    .toMatchSnapshot();
++});
++
++it('renders multiline value', () => {
++  let field = renderer
++    .create(<TextField {...props} value='text' multiline />)
++    .toJSON();
++
++  expect(field)
++    .toMatchSnapshot();
++});
++
++it('renders title', () => {
++  let field = renderer
++    .create(<TextField {...props} title='field' />)
++    .toJSON();
++
++  expect(field)
++    .toMatchSnapshot();
++});
++
++it('renders error', () => {
++  let field = renderer
++    .create(<TextField {...props} error='message' />)
++    .toJSON();
++
++  expect(field)
++    .toMatchSnapshot();
++});
++
++it('renders counter', () => {
++  let field = renderer
++    .create(<TextField {...props} value='text' characterRestriction={10} />)
++    .toJSON();
++
++  expect(field)
++    .toMatchSnapshot();
++});
++
++it('renders restriction', () => {
++  let field = renderer
++    .create(<TextField {...props} value='text' characterRestriction={2} />)
++    .toJSON();
++
++  expect(field)
++    .toMatchSnapshot();
++});
++
++it('renders prefix', () => {
++  let field = renderer
++    .create(<TextField {...props} value='text' prefix='$' />)
++    .toJSON();
++
++  expect(field)
++    .toMatchSnapshot();
++});
++
++it('renders suffix', () => {
++  let field = renderer
++    .create(<TextField {...props} value='text' suffix='.com' />)
++    .toJSON();
++
++  expect(field)
++    .toMatchSnapshot();
++});
++
++it('renders accessory', () => {
++  let render = () => <Image />
++
++  let field = renderer
++    .create(<TextField {...props} renderAccessory={render} />)
++    .toJSON();
++
++  expect(field)
++    .toMatchSnapshot();
++});
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/helper/__snapshots__/test.js.snap b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/helper/__snapshots__/test.js.snap
+new file mode 100644
+index 0000000..99f86f8
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/helper/__snapshots__/test.js.snap
+@@ -0,0 +1,32 @@
++// Jest Snapshot v1, https://goo.gl/fbAQLP
++
++exports[`renders helper 1`] = `
++<View
++  style={
++    Object {
++      "alignItems": "flex-start",
++      "bottom": 0,
++      "left": 0,
++      "paddingVertical": 4,
++      "position": "absolute",
++      "right": 0,
++      "top": 0,
++    }
++  }
++>
++  <Text
++    accessible={true}
++    allowFontScaling={true}
++    collapsable={undefined}
++    ellipsizeMode="tail"
++    numberOfLines={1}
++    style={
++      Object {
++        "backgroundColor": "transparent",
++      }
++    }
++  >
++    helper
++  </Text>
++</View>
++`;
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/helper/index.js b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/helper/index.js
+new file mode 100644
+index 0000000..d372944
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/helper/index.js
+@@ -0,0 +1,30 @@
++import PropTypes from 'prop-types';
++import React, { PureComponent } from 'react';
++import { View, Animated } from 'react-native';
++
++import styles from './styles';
++
++export default class Helper extends PureComponent {
++  static defaultProps = {
++    numberOfLines: 1,
++  };
++
++  static propTypes = {
++    children: PropTypes.oneOfType([
++      PropTypes.arrayOf(PropTypes.node),
++      PropTypes.node,
++    ]),
++  };
++
++  render() {
++    let { children, style, ...props } = this.props;
++
++    return (
++      <View style={styles.container}>
++        <Animated.Text style={[styles.text, style]} {...props}>
++          {children}
++        </Animated.Text>
++      </View>
++    );
++  }
++}
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/helper/styles.js b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/helper/styles.js
+new file mode 100644
+index 0000000..483a099
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/helper/styles.js
+@@ -0,0 +1,13 @@
++import { StyleSheet } from 'react-native';
++
++export default StyleSheet.create({
++  container: {
++    ...StyleSheet.absoluteFillObject,
++    paddingVertical: 4,
++    alignItems: 'flex-start',
++  },
++
++  text: {
++    backgroundColor: 'transparent',
++  },
++});
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/helper/test.js b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/helper/test.js
+new file mode 100644
+index 0000000..bac3fdb
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/helper/test.js
+@@ -0,0 +1,18 @@
++import 'react-native';
++import React from 'react';
++import renderer from 'react-test-renderer';
++
++import Helper from '.';
++
++/* eslint-env jest */
++
++const text = 'helper';
++
++it('renders helper', () => {
++  let helper = renderer
++    .create(<Helper>{text}</Helper>)
++    .toJSON();
++
++  expect(helper)
++    .toMatchSnapshot();
++});
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/label/__snapshots__/test.js.snap b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/label/__snapshots__/test.js.snap
+new file mode 100644
+index 0000000..729e0f7
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/label/__snapshots__/test.js.snap
+@@ -0,0 +1,141 @@
++// Jest Snapshot v1, https://goo.gl/fbAQLP
++
++exports[`renders active label 1`] = `
++<View
++  collapsable={undefined}
++  style={
++    Object {
++      "position": "absolute",
++      "top": 16,
++    }
++  }
++>
++  <Text
++    accessible={true}
++    allowFontScaling={true}
++    collapsable={undefined}
++    ellipsizeMode="tail"
++    numberOfLines={1}
++    style={
++      Object {
++        "color": "rgba(0, 0, 0, 1)",
++        "fontSize": 12,
++      }
++    }
++  >
++    test
++  </Text>
++</View>
++`;
++
++exports[`renders errored label 1`] = `
++<View
++  collapsable={undefined}
++  style={
++    Object {
++      "position": "absolute",
++      "top": 36,
++    }
++  }
++>
++  <Text
++    accessible={true}
++    allowFontScaling={true}
++    collapsable={undefined}
++    ellipsizeMode="tail"
++    numberOfLines={1}
++    style={
++      Object {
++        "color": "rgba(255, 0, 0, 1)",
++        "fontSize": 16,
++      }
++    }
++  >
++    test
++  </Text>
++</View>
++`;
++
++exports[`renders focused label 1`] = `
++<View
++  collapsable={undefined}
++  style={
++    Object {
++      "position": "absolute",
++      "top": 16,
++    }
++  }
++>
++  <Text
++    accessible={true}
++    allowFontScaling={true}
++    collapsable={undefined}
++    ellipsizeMode="tail"
++    numberOfLines={1}
++    style={
++      Object {
++        "color": "rgba(0, 0, 255, 1)",
++        "fontSize": 12,
++      }
++    }
++  >
++    test
++  </Text>
++</View>
++`;
++
++exports[`renders label 1`] = `
++<View
++  collapsable={undefined}
++  style={
++    Object {
++      "position": "absolute",
++      "top": 36,
++    }
++  }
++>
++  <Text
++    accessible={true}
++    allowFontScaling={true}
++    collapsable={undefined}
++    ellipsizeMode="tail"
++    numberOfLines={1}
++    style={
++      Object {
++        "color": "rgba(0, 0, 0, 1)",
++        "fontSize": 16,
++      }
++    }
++  >
++    test
++  </Text>
++</View>
++`;
++
++exports[`renders restricted label 1`] = `
++<View
++  collapsable={undefined}
++  style={
++    Object {
++      "position": "absolute",
++      "top": 36,
++    }
++  }
++>
++  <Text
++    accessible={true}
++    allowFontScaling={true}
++    collapsable={undefined}
++    ellipsizeMode="tail"
++    numberOfLines={1}
++    style={
++      Object {
++        "color": "red",
++        "fontSize": 16,
++      }
++    }
++  >
++    test
++  </Text>
++</View>
++`;
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/label/index.js b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/label/index.js
+new file mode 100644
+index 0000000..2a76f26
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/label/index.js
+@@ -0,0 +1,133 @@
++import PropTypes from 'prop-types';
++import React, { PureComponent } from 'react';
++import { Animated } from 'react-native';
++
++export default class Label extends PureComponent {
++  static defaultProps = {
++    numberOfLines: 1,
++
++    active: false,
++    focused: false,
++    errored: false,
++    restricted: false,
++  };
++
++  static propTypes = {
++    active: PropTypes.bool,
++    focused: PropTypes.bool,
++    errored: PropTypes.bool,
++    restricted: PropTypes.bool,
++
++    baseSize: PropTypes.number.isRequired,
++    fontSize: PropTypes.number.isRequired,
++    activeFontSize: PropTypes.number.isRequired,
++    basePadding: PropTypes.number.isRequired,
++
++    tintColor: PropTypes.string.isRequired,
++    baseColor: PropTypes.string.isRequired,
++    errorColor: PropTypes.string.isRequired,
++
++    animationDuration: PropTypes.number.isRequired,
++
++    children: PropTypes.oneOfType([
++      PropTypes.arrayOf(PropTypes.node),
++      PropTypes.node,
++    ]),
++  };
++
++  constructor(props) {
++    super(props);
++
++    this.state = {
++      input: new Animated.Value(this.inputState()),
++      focus: new Animated.Value(this.focusState()),
++    };
++  }
++
++  componentWillReceiveProps(props) {
++    let { focus, input } = this.state;
++    let { active, focused, errored, animationDuration: duration } = this.props;
++
++    if (focused ^ props.focused || active ^ props.active) {
++      let toValue = this.inputState(props);
++
++      Animated
++        .timing(input, { toValue, duration })
++        .start();
++    }
++
++    if (focused ^ props.focused || errored ^ props.errored) {
++      let toValue = this.focusState(props);
++
++      Animated
++        .timing(focus, { toValue, duration })
++        .start();
++    }
++  }
++
++  inputState({ focused, active } = this.props) {
++    return active || focused? 1 : 0;
++  }
++
++  focusState({ focused, errored } = this.props) {
++    return errored? -1 : (focused? 1 : 0);
++  }
++
++  render() {
++    let { focus, input } = this.state;
++    let {
++      children,
++      restricted,
++      fontSize,
++      activeFontSize,
++      errorColor,
++      baseColor,
++      tintColor,
++      baseSize,
++      basePadding,
++      style,
++      errored,
++      active, 
++      focused,
++      animationDuration,
++      ...props
++    } = this.props;
++
++    let color = restricted?
++      errorColor:
++      focus.interpolate({
++        inputRange: [-1, 0, 1],
++        outputRange: [errorColor, baseColor, tintColor],
++      });
++
++    let top = input.interpolate({
++      inputRange: [0, 1],
++      outputRange: [
++        baseSize + fontSize * 0.25,
++        baseSize - basePadding - activeFontSize,
++      ],
++    });
++
++    let textStyle = {
++      fontSize: input.interpolate({
++        inputRange: [0, 1],
++        outputRange: [fontSize, activeFontSize],
++      }),
++
++      color,
++    };
++
++    let containerStyle = {
++      position: 'absolute',
++      top,
++    };
++
++    return (
++      <Animated.View style={containerStyle}>
++        <Animated.Text style={[style, textStyle]} {...props}>
++          {children}
++        </Animated.Text>
++      </Animated.View>
++    );
++  }
++}
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/label/test.js b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/label/test.js
+new file mode 100644
+index 0000000..4441c57
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/label/test.js
+@@ -0,0 +1,59 @@
++import 'react-native';
++import React from 'react';
++import renderer from 'react-test-renderer';
++
++import Label from '.';
++
++/* eslint-env jest */
++
++const text = 'test';
++const props = {
++  baseSize: 32,
++  basePadding: 4,
++  fontSize: 16,
++  activeFontSize: 12,
++  tintColor: 'blue',
++  baseColor: 'black',
++  errorColor: 'red',
++  animationDuration: 225,
++};
++
++it('renders label', () => {
++  let label = renderer
++    .create(<Label {...props}>{text}</Label>);
++
++  expect(label.toJSON())
++    .toMatchSnapshot();
++});
++
++it('renders active label', () => {
++  let label = renderer
++    .create(<Label active {...props}>{text}</Label>);
++
++  expect(label.toJSON())
++    .toMatchSnapshot();
++});
++
++it('renders focused label', () => {
++  let label = renderer
++    .create(<Label focused {...props}>{text}</Label>);
++
++  expect(label.toJSON())
++    .toMatchSnapshot();
++});
++
++it('renders errored label', () => {
++  let label = renderer
++    .create(<Label errored {...props}>{text}</Label>);
++
++  expect(label.toJSON())
++    .toMatchSnapshot();
++});
++
++it('renders restricted label', () => {
++  let label = renderer
++    .create(<Label restricted {...props}>{text}</Label>);
++
++  expect(label.toJSON())
++    .toMatchSnapshot();
++});
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/line/__snapshots__/test.js.snap b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/line/__snapshots__/test.js.snap
+new file mode 100644
+index 0000000..58c82d2
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/line/__snapshots__/test.js.snap
+@@ -0,0 +1,45 @@
++// Jest Snapshot v1, https://goo.gl/fbAQLP
++
++exports[`renders dotted grey line 1`] = `
++<View
++  pointerEvents="none"
++  style={
++    Array [
++      Object {
++        "position": "absolute",
++      },
++      Object {
++        "borderColor": "grey",
++        "borderStyle": "dotted",
++        "borderWidth": 1,
++        "bottom": 0,
++        "left": -1.5,
++        "right": -1.5,
++        "top": -2,
++      },
++    ]
++  }
++/>
++`;
++
++exports[`renders solid black line 1`] = `
++<View
++  pointerEvents="none"
++  style={
++    Array [
++      Object {
++        "position": "absolute",
++      },
++      Object {
++        "borderColor": "black",
++        "borderStyle": "solid",
++        "borderWidth": 1,
++        "bottom": 0,
++        "left": -1.5,
++        "right": -1.5,
++        "top": -2,
++      },
++    ]
++  }
++/>
++`;
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/line/index.js b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/line/index.js
+new file mode 100644
+index 0000000..4f1074a
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/line/index.js
+@@ -0,0 +1,42 @@
++import PropTypes from 'prop-types';
++import React, { PureComponent } from 'react';
++import { View } from 'react-native';
++
++import styles from './styles';
++
++export default class Line extends PureComponent {
++  static propTypes = {
++    type: PropTypes.oneOf(['solid', 'dotted', 'dashed', 'none']).isRequired,
++    width: PropTypes.number.isRequired,
++    color: PropTypes.string.isRequired,
++  };
++
++  render() {
++    let {
++      width: borderWidth,
++      color: borderColor,
++      type: borderStyle,
++    } = this.props;
++
++    if ('none' === borderStyle) {
++      return null;
++    }
++
++    let [top, right, bottom, left] = [-2, -1.5, 0, -1.5]
++      .map((value) => value * borderWidth);
++
++    let lineStyle = {
++      borderColor,
++      borderStyle,
++      top,
++      right,
++      bottom,
++      left,
++      borderWidth,
++    };
++
++    return (
++      <View style={[styles.line, lineStyle]} pointerEvents='none' />
++    );
++  }
++}
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/line/styles.js b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/line/styles.js
+new file mode 100644
+index 0000000..32c5fc7
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/line/styles.js
+@@ -0,0 +1,11 @@
++import { StyleSheet, Platform } from 'react-native';
++
++export default StyleSheet.create({
++  line: {
++    position: 'absolute',
++
++    ...Platform.select({
++      android: { borderRadius: Number.EPSILON },
++    }),
++  },
++});
+diff --git a/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/line/test.js b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/line/test.js
+new file mode 100644
+index 0000000..81d71e3
+--- /dev/null
++++ b/node_modules/react-native-material-dropdown/src/components/dropdown/react-native-material-textfield/src/components/line/test.js
+@@ -0,0 +1,19 @@
++import 'react-native';
++import React from 'react';
++import renderer from 'react-test-renderer';
++
++import Line from '.';
++
++/* eslint-env jest */
++
++[{ type: 'solid', color: 'black', width: 1 }, { type: 'dotted', color: 'grey', width: 1 }]
++  .forEach(({ type, color, width }) => {
++    it(`renders ${type} ${color} line`, () => {
++      let line = renderer
++        .create(<Line type={type} color={color} width={width} />)
++        .toJSON();
++
++      expect(line)
++        .toMatchSnapshot();
++    });
++  });

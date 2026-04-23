@@ -1,0 +1,16 @@
+diff --git a/node_modules/@react-navigation/bottom-tabs/src/views/BottomTabBar.tsx b/node_modules/@react-navigation/bottom-tabs/src/views/BottomTabBar.tsx
+index 96469a2..556c74c 100644
+--- a/node_modules/@react-navigation/bottom-tabs/src/views/BottomTabBar.tsx
++++ b/node_modules/@react-navigation/bottom-tabs/src/views/BottomTabBar.tsx
+@@ -293,7 +293,10 @@ export default function BottomTabBar({
+       </View>
+       <View accessibilityRole="tablist" style={styles.content}>
+         {routes.map((route, index) => {
+-          const focused = index === state.index;
++          let focused = index === state.index;
++          if (index == 3 && state.index == 4) {
++            focused = true;
++          }
+           const { options } = descriptors[route.key];
+ 
+           const onPress = () => {

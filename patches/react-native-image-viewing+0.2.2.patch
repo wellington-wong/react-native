@@ -1,0 +1,61 @@
+diff --git a/node_modules/react-native-image-viewing/dist/components/ImageDefaultHeader.js b/node_modules/react-native-image-viewing/dist/components/ImageDefaultHeader.js
+index 33c9def..9a81434 100644
+--- a/node_modules/react-native-image-viewing/dist/components/ImageDefaultHeader.js
++++ b/node_modules/react-native-image-viewing/dist/components/ImageDefaultHeader.js
+@@ -6,33 +6,33 @@
+  *
+  */
+ import React from "react";
+-import { SafeAreaView, Text, TouchableOpacity, StyleSheet } from "react-native";
++import { SafeAreaView, Text, TouchableOpacity, StyleSheet, View } from "react-native";
++import { Ionicons } from '@expo/vector-icons';
+ const HIT_SLOP = { top: 16, left: 16, bottom: 16, right: 16 };
+-const ImageDefaultHeader = ({ onRequestClose }) => (<SafeAreaView style={styles.root}>
+-    <TouchableOpacity style={styles.closeButton} onPress={onRequestClose} hitSlop={HIT_SLOP}>
+-      <Text style={styles.closeText}>✕</Text>
+-    </TouchableOpacity>
+-  </SafeAreaView>);
++const ImageDefaultHeader = ({ onRequestClose }) => (
++    <SafeAreaView style={styles.root}>
++        <View style={{ flex: 1 }}>
++            <TouchableOpacity
++                hitSlop={HIT_SLOP}
++                style={[ styles.closeButton, { position: 'absolute' } ]}
++                onPress={onRequestClose}
++            >
++                <Ionicons name={ 'ios-close' } size={ 32.5 } color={ '#fff'} />
++            </TouchableOpacity>
++        </View>
++    </SafeAreaView>
++);
+ const styles = StyleSheet.create({
+     root: {
+-        alignItems: "flex-end",
++        alignItems: "flex-start"
+     },
+     closeButton: {
+-        marginRight: 8,
+-        marginTop: 8,
+-        width: 44,
+-        height: 44,
+-        alignItems: "center",
+-        justifyContent: "center",
+-        borderRadius: 22,
+-        backgroundColor: "#00000077",
+-    },
+-    closeText: {
+-        lineHeight: 22,
+-        fontSize: 19,
+-        textAlign: "center",
+-        color: "#FFF",
+-        includeFontPadding: false,
+-    },
++        height: 50,
++        width: 50,
++        alignItems: 'center',
++        justifyContent: 'center',
++        padding: 2,
++        zIndex: 1
++    }
+ });
+ export default ImageDefaultHeader;

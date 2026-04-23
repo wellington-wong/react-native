@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "635342420934",
+    "project_id": "dpd-app-cc9f7",
+    "storage_bucket": "dpd-app-cc9f7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:635342420934:android:56f600498d79395bbd10c7",
+        "android_client_info": {
+          "package_name": "com.______.pro.dealer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCHoFmLYfvdMnRkPAf66SJkZjn7NHVcmjE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

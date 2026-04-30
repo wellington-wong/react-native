@@ -42,6 +42,11 @@ react-native/
 ├── package.json
 └── README.md
 
+---
+
+## 📸 Preview
+
+![App screenshots](assets/screenshots/react-native-scr.jpg)
 
 ---
 
